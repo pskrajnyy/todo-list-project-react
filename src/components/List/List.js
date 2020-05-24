@@ -6,13 +6,12 @@ import PropTypes from 'prop-types';
 
 class List extends React.Component {
     static propTypes = {
-        title: PropTypes.node.isRequired,
+        title: PropTypes.array.isRequired,
         image: PropTypes.string,
         children: PropTypes.node,
-        column: PropTypes.node,
     }
 
-    static  defaultProps = {
+    static defaultProps = {
         children: <p>I can do all the things!!!</p>,
     }
 
@@ -24,9 +23,9 @@ class List extends React.Component {
                     {this.props.children}
                 </div>
                 <div className={styles.columns}>
-                    <Column column={"To do"} />
-                    <Column column={"Doing"} />
-                    <Column column={"Done"} />
+                    <Column title="To do" />
+                    <Column title="Doing" />
+                    <Column title="Done" />
                 </div>
             </section>
         )

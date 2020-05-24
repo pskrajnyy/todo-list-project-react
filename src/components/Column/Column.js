@@ -4,12 +4,12 @@ import PropTypes from 'prop-types';
 
 const Column = (props) => (
     <section className={styles.component}>
-        <h3 className={styles.title}>{props.column}</h3>
+        <h3 className={styles.title}>{props.title}</h3>
     </section>
 );
 
 Column.propTypes = {
-    column: PropTypes.node,
+    title: PropTypes.string.isRequired,
 };
 
 export default Column;
