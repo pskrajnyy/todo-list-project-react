@@ -1,5 +1,7 @@
 import {combineReducers, createStore} from 'redux';
 import initialStoreData from '../data/dataStore';
+import columnsReducers from './columnsRedux';
+import cardsReducers from './cardsRedux';
 
 // define initial state and shallow-merge initial data
 const initialState = {
@@ -12,6 +14,8 @@ const initialState = {
 
 // define reducers
 const reducers = {
+  columns: columnsReducers,
+  cards: cardsReducers,
 };
 
 // add blank reducers for initial state properties without reducers
