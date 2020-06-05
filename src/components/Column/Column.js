@@ -5,6 +5,7 @@ import Icon from '../Icon/Icon';
 import {settings} from '../../data/dataStore';
 import Creator from '../Creator/Creator';
 import Card from '../Card/Card';
+import {Droppable} from 'react-beautiful-dnd';
 
 class Column extends React.Component {
     static propTypes = {
@@ -12,6 +13,7 @@ class Column extends React.Component {
       cards: PropTypes.array,
       icon: PropTypes.node,
       addCard: PropTypes.func,
+      id: PropTypes.string,
     }
 
     static defaultProps = {
@@ -19,7 +21,7 @@ class Column extends React.Component {
     }
 
     render() {
-      const {title, icon, cards, addCard} = this.props;
+      const {title, icon, cards, addCard, id} = this.props;
       return (
         <section className={styles.component}>
           <h3 className={styles.title}>
@@ -27,9 +29,21 @@ class Column extends React.Component {
             {title}
           </h3>
           <div>
-            {cards.map(cardData => (
-              <Card key={cardData.id} {...cardData} />
-            ))}
+            <Droppable droppableId={id}>
+              {provided => (
+                <div
+                  className={styles.cards}
+                  {...provided.droppableProps}
+                  ref={provided.innerRef}
+                >
+                  {cards.sort((a, b) => a.index - b.index).map(cardData => (
+                    <Card key={cardData.id} {...cardData} />
+                  ))}
+
+                  {provided.placeholder}
+                </div>
+              )}
+            </Droppable>
           </div>
           <div>
             <Creator text={settings.cardCreatorText} action={title => addCard(title)} />
