@@ -2,6 +2,7 @@ import {combineReducers, createStore} from 'redux';
 import initialStoreData from '../data/dataStore';
 import columnsReducers from './columnsRedux';
 import cardsReducers from './cardsRedux';
+import searchString from './searchStringRedux';
 
 // define initial state and shallow-merge initial data
 const initialState = {
@@ -9,13 +10,14 @@ const initialState = {
   lists: initialStoreData.lists,
   columns: initialStoreData.columns,
   cards: initialStoreData.cards,
-  searchString: '',
+  searchString: 'har',
 };
 
 // define reducers
 const reducers = {
   columns: columnsReducers,
   cards: cardsReducers,
+  searchString: searchString,
 };
 
 // add blank reducers for initial state properties without reducers
