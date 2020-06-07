@@ -159,11 +159,34 @@ const cards = [
   },
 ];
 
+export const infoContent = {
+  title: 'Things to do <sup>soon!</sup>',
+  image: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+  subtitle: 'Info',
+  description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+};
+
+export const faqContent = {
+  title: 'Things to do <sup>soon!</sup>',
+  image: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+  subtitle: 'FAQ',
+  description: 'Ecce, assimilatio! Detrius noster abaculus est. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+};
+
+export const header = {
+  home: 'Home',
+  info: 'Info',
+  faq: 'FAQ',
+};
+
 const initialStoreData = {
   app: {...pageContents},
   lists: [...lists],
   columns: [...columns],
   cards: [...cards],
+  info: {...infoContent},
+  faq: {...faqContent},
+  header: {...header},
 };
 
 export default initialStoreData;
