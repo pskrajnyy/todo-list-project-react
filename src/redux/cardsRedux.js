@@ -1,6 +1,6 @@
 import shortid from 'shortid';
 
-export const getCardsForColumn = ({cards, searchString}, columnId, ) => cards.filter(card => (card.columnId === columnId) && (new RegExp(searchString, 'i').test(card.title)));
+export const getCardsForColumn = ({cards, searchString}, columnId) => cards.filter(card => (card.columnId === columnId) && (new RegExp(searchString, 'i').test(card.title)));
 const reducerName = 'cards';
 const createActionName = name => `app/${reducerName}/${name}`;
 
@@ -12,8 +12,11 @@ export const createActon_moveCard = payload => ({payload, type: MOVE_CARD});
 
 export default function reducer(state = [], action = []) {
   switch (action.type) {
-    case ADD_CARD:
+    case ADD_CARD: {
+      let newIndex = state.filter(card => (card.columnId === action.payload.columnId)).sort((a, b) => b.index - a.index)[0].index + 1;
+      action.payload.index = newIndex;
       return [...state, action.payload];
+    }
     case MOVE_CARD: {
       const {id, src, dest} = action.payload;
       const targetCard = state.filter(card => card.id === id)[0];
