@@ -9,7 +9,6 @@ import ReactHtmlParser from 'react-html-parser';
 
 class List extends React.Component {
 
-
     static propTypes = {
       title: PropTypes.string.isRequired,
       image: PropTypes.string,

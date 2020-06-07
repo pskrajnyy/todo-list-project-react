@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import Icon from '../Icon/Icon';
 import {settings} from '../../data/dataStore';
 import Creator from '../Creator/Creator';
-import Card from '../Card/Card';
+import Card from '../Card/CardContainer';
 import {Droppable} from 'react-beautiful-dnd';
 
 class Column extends React.Component {

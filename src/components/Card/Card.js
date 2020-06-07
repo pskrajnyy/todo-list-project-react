@@ -2,6 +2,7 @@ import React from 'react';
 import styles from './Card.scss';
 import PropTypes from 'prop-types';
 import {Draggable} from 'react-beautiful-dnd';
+import Destroyer from '../Destroyer/Destroyer';
 
 class Card extends React.Component {
 
@@ -9,10 +10,11 @@ class Card extends React.Component {
       title: PropTypes.string.isRequired,
       id: PropTypes.string,
       index: PropTypes.number,
+      removeCard: PropTypes.func,
     }
 
     render() {
-      const {title, id, index} = this.props;
+      const {title, id, index, removeCard} = this.props;
       return (
         <Draggable draggableId={id} index={index}>
           {provided => (
@@ -22,7 +24,10 @@ class Card extends React.Component {
               {...provided.dragHandleProps}
               ref={provided.innerRef}
             >
-              {title}
+              <div className={styles.cardWithButton}>
+                {title}
+                <Destroyer action={() => removeCard()} />
+              </div>
             </article>
           )}
         </Draggable>
