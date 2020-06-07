@@ -7,15 +7,8 @@ class Destroyer extends React.Component {
     action: PropTypes.func,
   }
 
-  state = {
-    value: '',
-  }
-
   handleRemove = () => {
-    this.props.action(this.state.value);
-    this.setState({
-      value: '',
-    });
+    this.props.action(this.state);
   }
 
   render() {

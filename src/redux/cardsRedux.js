@@ -1,6 +1,6 @@
 import shortid from 'shortid';
 
-export const getCardsForColumn = ({cards, searchString}, columnId) => cards.filter(card => (card.columnId === columnId) && (new RegExp(searchString, 'i').test(card.title)));
+export const getCardsForColumn = ({cards, searchString}, columnId) => cards.filter(card => (card.columnId === columnId) && (new RegExp(searchString, 'i').test(card.title))).sort((a, b) => a.index - b.index);
 const reducerName = 'cards';
 const createActionName = name => `app/${reducerName}/${name}`;
 
@@ -38,7 +38,7 @@ export default function reducer(state = [], action = []) {
           }
         });
       } else {
-        let sourceColumnCards = state.filter(card => card.columnId === src.columnId).sort((a, b) => a.index + b.index);
+        const sourceColumnCards = state.filter(card => card.columnId === src.columnId).sort((a, b) => a.index + b.index);
         sourceColumnCards.splice(src.index, 1);
         targetColumnCards.splice(dest.index, 0, targetCard);
 
@@ -63,7 +63,6 @@ export default function reducer(state = [], action = []) {
     }
 
     case REMOVE_CARD: {
-
       let cardToRemove = state.indexOf(state.filter(card => card.id === action.payload.id)[0]);
       let newCards = state.splice(cardToRemove, 1);
       action.payload.cards = newCards;

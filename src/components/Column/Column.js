@@ -36,7 +36,7 @@ class Column extends React.Component {
                   {...provided.droppableProps}
                   ref={provided.innerRef}
                 >
-                  {cards.sort((a, b) => a.index - b.index).map(cardData => (
+                  {cards.map(cardData => (
                     <Card key={cardData.id} {...cardData} />
                   ))}
 
