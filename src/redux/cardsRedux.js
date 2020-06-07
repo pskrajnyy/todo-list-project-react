@@ -15,8 +15,13 @@ export const createActionRemoveCard = payload => ({payload: {...payload}, type: 
 export default function reducer(state = [], action = []) {
   switch (action.type) {
     case ADD_CARD: {
-      let newIndex = state.filter(card => (card.columnId === action.payload.columnId)).sort((a, b) => b.index - a.index)[0].index + 1;
-      action.payload.index = newIndex;
+      let cardsInColumn = state.filter(card => (card.columnId === action.payload.columnId));
+      action.payload.index = 0;
+      if(cardsInColumn.length > 0) {
+        let newCardIndex = state.filter(card => (card.columnId === action.payload.columnId)).sort((a, b) => b.index - a.index)[0].index + 1;
+        action.payload.index = newCardIndex;
+      }
+
       return [...state, action.payload];
     }
     case MOVE_CARD: {
