@@ -1,6 +1,7 @@
 import { connect } from 'react-redux';
 import List from './List';
 import {getColumnsForList, createActionAddColumn} from '../../redux/columnsRedux';
+import {createActon_moveCard} from '../../redux/cardsRedux';
 
 const mapStateToProps = (state, props) => {
   const id = props.match.params.id;
@@ -18,6 +19,7 @@ const mapDispatchToProps = (dispatch, props) => ({
     listId: props.match.params.id,
     title,
   })),
+  moveCard: payload => dispatch(createActon_moveCard(payload)),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(List);
