@@ -2,6 +2,8 @@ import React from 'react';
 import styles from './Home.scss';
 import PropTypes from 'prop-types';
 import ListLink from '../ListLink/ListLink';
+import Creator from '../Creator/Creator';
+import {settings} from '../../data/dataStore';
 
 
 class Home extends React.Component {
@@ -9,10 +11,11 @@ class Home extends React.Component {
     title: PropTypes.node,
     subtitle: PropTypes.node,
     lists: PropTypes.array,
+    addList: PropTypes.func,
   }
 
   render() {
-    const {title, subtitle, lists} = this.props;
+    const {title, subtitle, lists, addList} = this.props;
 
     return (
       <main className={styles.component}>
@@ -20,6 +23,9 @@ class Home extends React.Component {
         <h2 className={styles.subtitle}>{subtitle}</h2>
         {lists.map(listData => (
           <ListLink key={listData.id} {...listData} />))}
+        <div className={styles.creator}>
+          <Creator text={settings.listCreatorText} action={title => addList(title)} />
+        </div>
       </main>
     );
   }

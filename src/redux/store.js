@@ -3,6 +3,7 @@ import initialStoreData from '../data/dataStore';
 import columnsReducers from './columnsRedux';
 import cardsReducers from './cardsRedux';
 import searchString from './searchStringRedux';
+import listsReducers from './listsRedux';
 
 // define initial state and shallow-merge initial data
 const initialState = {
@@ -17,6 +18,7 @@ const initialState = {
 const reducers = {
   columns: columnsReducers,
   cards: cardsReducers,
+  lists: listsReducers,
   searchString: searchString,
 };
 

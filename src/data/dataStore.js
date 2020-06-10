@@ -1,5 +1,6 @@
 export const settings = {
   columnCreatorText: 'Add new column',
+  listCreatorText: 'Add new list',
   cardCreatorText: 'Add new card',
   creator: {
     buttonOK: 'OK',
@@ -11,6 +12,7 @@ export const settings = {
     icon: 'search',
   },
   defaultListDescription: '<p>I can do all the things!!!</p>',
+  defaultListImage: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
   defaultColumnIcon: 'list-alt',
 };
 

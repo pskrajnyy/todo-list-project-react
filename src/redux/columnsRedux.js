@@ -10,8 +10,9 @@ export const createActionAddColumn = payload => ({payload: {...payload, id: shor
 
 export default function reducer(state = [], action = []) {
   switch (action.type) {
-    case ADD_COLUMN:
+    case ADD_COLUMN: {
       return [...state, action.payload];
+    }
     default:
       return state;
   }
