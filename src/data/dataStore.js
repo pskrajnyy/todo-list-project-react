@@ -17,7 +17,7 @@ export const settings = {
 };
 
 export const pageContents = {
-  title: 'My first React app',
+  title: 'My \'To do\' Application',
   subtitle: 'A simple to-do app, with lists, columns and cards',
 };
 
@@ -77,21 +77,21 @@ export const listData = {
 const lists = [
   {
     id: 'list-1',
-    title: 'Things to do <sup>soon!</sup>',
-    description: 'Interesting things I want to check out!',
-    image: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+    title: 'Movies to watch <sup>soon!</sup>',
+    description: 'Interesting movies that I would like to watch!',
+    image: 'https://images.pexels.com/photos/4057890/pexels-photo-4057890.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   },
   {
     id: 'list-2',
-    title: 'List 2',
-    description: 'Interesting things I want to check out!',
-    image: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+    title: 'Books to read',
+    description: 'Interesting books!',
+    image: 'https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   },
   {
     id: 'list-3',
-    title: 'List 3',
-    description: 'Interesting things I want to check out!',
-    image: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+    title: 'Tasks in Home',
+    description: 'Household duties',
+    image: 'https://images.pexels.com/photos/731082/pexels-photo-731082.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   },
 ];
 
@@ -99,26 +99,56 @@ const columns = [
   {
     id: 'column-1',
     listId: 'list-1',
-    title: 'Books',
-    icon: 'book',
+    title: 'To watch',
+    icon: 'times-circle',
   },
   {
     id: 'column-2',
     listId: 'list-1',
-    title: 'Movies',
-    icon: 'film',
+    title: 'While watching',
+    icon: 'spinner',
   },
   {
     id: 'column-3',
     listId: 'list-1',
-    title: 'Games',
-    icon: 'gamepad',
+    title: 'Viewed',
+    icon: 'check',
   },
   {
     id: 'column-4',
     listId: 'list-2',
-    title: 'Strange column',
-    icon: 'question',
+    title: 'Horror books',
+    icon: 'book',
+  },
+  {
+    id: 'column-5',
+    listId: 'list-2',
+    title: 'Fantasy books',
+    icon: 'book',
+  },
+  {
+    id: 'column-6',
+    listId: 'list-2',
+    title: 'Educational books',
+    icon: 'book',
+  },
+  {
+    id: 'column-7',
+    listId: 'list-3',
+    title: 'For me',
+    icon: 'male',
+  },
+  {
+    id: 'column-8',
+    listId: 'list-3',
+    title: 'For wife',
+    icon: 'female',
+  },
+  {
+    id: 'column-9',
+    listId: 'list-3',
+    title: 'For children',
+    icon: 'child',
   },
 ];
 
@@ -171,18 +201,60 @@ const cards = [
     columnId: 'column-3',
     title: 'Skyrim',
   },
+  {
+    id: 'card-9',
+    index: 0,
+    columnId: 'column-4',
+    title: 'Frankenstein',
+  },
+  {
+    id: 'card-10',
+    index: 0,
+    columnId: 'column-6',
+    title: 'React 16 - Framework for professionals',
+  },
+  {
+    id: 'card-11',
+    index: 0,
+    columnId: 'column-7',
+    title: 'Pay bills',
+  },
+  {
+    id: 'card-12',
+    index: 1,
+    columnId: 'column-7',
+    title: 'Fix the tap',
+  },
+  {
+    id: 'card-13',
+    index: 0,
+    columnId: 'column-8',
+    title: 'Do shopping',
+  },
+  {
+    id: 'card-14',
+    index: 0,
+    columnId: 'column-8',
+    title: 'Clean room',
+  },
+  {
+    id: 'card-15',
+    index: 1,
+    columnId: 'column-9',
+    title: 'To go for a walk with a dog',
+  },
 ];
 
 export const infoContent = {
-  title: 'Things to do <sup>soon!</sup>',
-  image: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+  title: 'Information',
+  image: 'https://www.humanium.org/en/wp-content/uploads/2019/09/pic2-1024x665.jpg',
   subtitle: 'Info',
   description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
 };
 
 export const faqContent = {
-  title: 'Things to do <sup>soon!</sup>',
-  image: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+  title: 'FAQ',
+  image: 'https://www.enexus.pl/public/assets/icon/25-of-the-Best-Examples-of-Effective-FAQ-Pages.png',
 };
 
 export const faqQuestions = [
