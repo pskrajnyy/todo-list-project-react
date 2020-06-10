@@ -191,6 +191,10 @@ export const header = {
   faq: 'FAQ',
 };
 
+export const searchResults = {
+  notFoundDescription: 'The card you requested not found',
+};
+
 const initialStoreData = {
   app: {...pageContents},
   lists: [...lists],
@@ -199,6 +203,7 @@ const initialStoreData = {
   info: {...infoContent},
   faq: {...faqContent},
   header: {...header},
+  searchResults: {...searchResults},
 };
 
 export default initialStoreData;
