@@ -1,7 +1,6 @@
 import shortid from 'shortid';
 
-// export const getCardsForColumn = ({cards, searchString}, columnId) => cards.filter(card => (card.columnId === columnId) && (new RegExp(searchString, 'i').test(card.title))).sort((a, b) => a.index - b.index);
-export const getCardsForColumn = ({cards}, columnId) => cards.filter(card => card.columnId == columnId);
+export const getCardsForColumn = ({cards}, columnId) => cards.filter(card => card.columnId == columnId).sort((a, b) => a.index - b.index);
 export const getSearchCards = ({cards} , searchString) => cards.filter(card => new RegExp(searchString, 'i').test(card.title)).map(card => ({ ...card}));
 const reducerName = 'cards';
 const createActionName = name => `app/${reducerName}/${name}`;
@@ -17,14 +16,13 @@ export const createActionRemoveCard = payload => ({payload: {...payload}, type: 
 export default function reducer(state = [], action = []) {
   switch (action.type) {
     case ADD_CARD: {
-      let cardsInColumn = state.filter(card => (card.columnId === action.payload.columnId));
-      action.payload.index = 0;
-      if(cardsInColumn.length > 0) {
-        let newCardIndex = state.filter(card => (card.columnId === action.payload.columnId)).sort((a, b) => b.index - a.index)[0].index + 1;
-        action.payload.index = newCardIndex;
+      const data = {...action.payload};
+      const cardsIdsInColumn = state.filter(card => (card.columnId === action.payload.columnId)).map(card => card.index);
+      data.index = 0;
+      if(cardsIdsInColumn.length > 0) {
+        data.index = Math.max(...cardsIdsInColumn) + 1;
       }
-
-      return [...state, action.payload];
+      return [...state, data];
     }
     case MOVE_CARD: {
       const {id, src, dest} = action.payload;
@@ -70,11 +68,7 @@ export default function reducer(state = [], action = []) {
     }
 
     case REMOVE_CARD: {
-      let cardToRemove = state.indexOf(state.filter(card => card.id === action.payload.id)[0]);
-      let newCards = state.splice(cardToRemove, 1);
-      action.payload.cards = newCards;
-
-      return [...state, newCards];
+      return state.filter(card => card.id !== action.payload.id);
     }
 
     default:
