@@ -1,6 +1,8 @@
 import shortid from 'shortid';
 
-export const getCardsForColumn = ({cards, searchString}, columnId) => cards.filter(card => (card.columnId === columnId) && (new RegExp(searchString, 'i').test(card.title))).sort((a, b) => a.index - b.index);
+// export const getCardsForColumn = ({cards, searchString}, columnId) => cards.filter(card => (card.columnId === columnId) && (new RegExp(searchString, 'i').test(card.title))).sort((a, b) => a.index - b.index);
+export const getCardsForColumn = ({cards}, columnId) => cards.filter(card => card.columnId == columnId);
+export const getSearchCards = ({cards} , searchString) => cards.filter(card => new RegExp(searchString, 'i').test(card.title)).map(card => ({ ...card}));
 const reducerName = 'cards';
 const createActionName = name => `app/${reducerName}/${name}`;
 

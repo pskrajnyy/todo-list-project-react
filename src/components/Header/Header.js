@@ -4,6 +4,7 @@ import {NavLink, Link} from 'react-router-dom';
 import Container from '../Container/Container';
 import Icon from '../Icon/Icon';
 import {header} from '../../data/dataStore';
+import Search from '../Search/Search';
 
 class Header extends React.Component {
   render() {
@@ -14,6 +15,7 @@ class Header extends React.Component {
             <Link to='/' className={styles.logo} >
               <Icon name='cat' />
             </Link>
+            <Search />
             <nav>
               <NavLink exact to='/' activeClassName='active'>{header.home}</NavLink>
               <NavLink exact to='/info' activeClassName='active'>{header.info}</NavLink>
