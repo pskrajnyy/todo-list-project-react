@@ -6,15 +6,32 @@ import Destroyer from '../Destroyer/Destroyer';
 
 class Card extends React.Component {
 
-    static propTypes = {
-      title: PropTypes.string.isRequired,
-      id: PropTypes.string,
-      index: PropTypes.number,
-      removeCard: PropTypes.func,
-    }
+  static propTypes = {
+    title: PropTypes.string.isRequired,
+    id: PropTypes.string,
+    index: PropTypes.number,
+    removeCard: PropTypes.func,
+    site: PropTypes.string,
+  };
 
-    render() {
-      const {title, id, index, removeCard} = this.props;
+  getHtml(title, removeCard) {
+    return (
+      <div className={styles.cardWithButton}>
+        {title}
+        <Destroyer action={() => removeCard()}/>
+      </div>
+    );
+  }
+
+  render() {
+    const {title, id, index, removeCard} = this.props;
+    if (window.location.href.includes('/search/')) {
+      return (
+        <article className={styles.component}>
+          {this.getHtml(title, removeCard)}
+        </article>
+      );
+    } else {
       return (
         <Draggable draggableId={id} index={index}>
           {provided => (
@@ -24,15 +41,18 @@ class Card extends React.Component {
               {...provided.dragHandleProps}
               ref={provided.innerRef}
             >
-              <div className={styles.cardWithButton}>
-                {title}
-                <Destroyer action={() => removeCard()} />
-              </div>
+              {this.getHtml(title, removeCard)}
             </article>
           )}
         </Draggable>
       );
     }
+  }
 }
 
 export default Card;
+
+
+// return (
+//
+// );
