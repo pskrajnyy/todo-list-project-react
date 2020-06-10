@@ -194,7 +194,9 @@ export const header = {
 };
 
 export const searchResults = {
-  notFoundDescription: 'The card you requested not found',
+  cardsNotFoundDescription: 'The card you requested not found',
+  columnsNotFoundDescription: 'The column you requested not found',
+  listsNotFoundDescription: 'The list you requested not found',
 };
 
 const initialStoreData = {

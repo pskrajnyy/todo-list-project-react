@@ -1,6 +1,10 @@
 import shortid from 'shortid';
 
 export const getColumnsForList = ({columns}, listId) => columns.filter(column => column.listId === listId);
+export const getSearchColumns = ({ columns, lists }, searchString) => columns.filter(column => new RegExp(searchString, 'i').test(column.title)).map(column => ({
+  ...column,
+  listName: lists.find(list => list.id === column.listId).title,
+}));
 const reducerName = 'columns';
 const createActionName = name => `app/${reducerName}/${name}`;
 

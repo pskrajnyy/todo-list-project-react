@@ -13,3 +13,25 @@
 .notFound {
   text-align: center;
 }
+
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+
+  >article {
+    width: 50%;
+  }
+}
+
+.cards {
+  padding: ($base-size / 2);
+}
+
+.link {
+  text-decoration: none;
+  font-weight: 700;
+  color: $color-warning;
+  &:hover {
+    color: $color-success;
+  }
+}

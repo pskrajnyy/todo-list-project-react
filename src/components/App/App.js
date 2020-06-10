@@ -1,10 +1,10 @@
 import React from 'react';
-import Home from '../Home/HomeContainer.js';
+import Home from '../Home/HomeContainer';
 import styles from './App.scss';
-import Info from '../Info/Info.js';
-import Faq from '../Faq/Faq.js';
+import Info from '../Info/Info';
+import Faq from '../Faq/Faq';
 import MainLayout from '../MainLayout/MainLayout';
-import List from '../List/ListContainer.js';
+import List from '../List/ListContainer';
 import {BrowserRouter, Route} from 'react-router-dom';
 import {AnimatedSwitch} from 'react-router-transition';
 import SearchResults from '../SearchResults/SearchResultsContainer';

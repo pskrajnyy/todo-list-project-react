@@ -1,5 +1,7 @@
 import shortid from 'shortid';
 
+export const getSearchLists = ({ lists }, searchString) => lists.filter(list => new RegExp(searchString, 'i').test(list.title));
+
 const reducerName = 'lists';
 const createActionName = name => `app/${reducerName}/${name}`;
 
