@@ -12,10 +12,13 @@ class Header extends React.Component {
       <header className={styles.component}>
         <Container>
           <div className={styles.wrapper}>
-            <Link to='/' className={styles.logo} >
-              <Icon name='tasks' />
-            </Link>
-            <Search />
+            <div className={styles.searchWithIcon}>
+              <Link to='/' className={styles.logo} >
+                <Icon name='tasks' />
+              </Link>
+              <Search />
+            </div>
+
             <nav>
               <NavLink exact to='/' activeClassName='active'>{header.home}</NavLink>
               <NavLink exact to='/info' activeClassName='active'>{header.info}</NavLink>

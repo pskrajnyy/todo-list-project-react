@@ -17,7 +17,6 @@
       color: $color-warning;
     }
   }
-
 }
 
 .wrapper {
@@ -28,4 +27,15 @@
 
 .logo {
   font-size: 24px;
+}
+
+.searchWithIcon {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    flex-direction: column;
+  }
 }
