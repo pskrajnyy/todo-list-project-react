@@ -30,7 +30,6 @@ class SearchResults extends React.Component {
   }
 
   getColumns(columns) {
-    console.log(columns);
     return (
       <div className={styles.cards}>
         <h2>COLUMNS</h2>

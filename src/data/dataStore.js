@@ -12,7 +12,7 @@ export const settings = {
     icon: 'search',
   },
   defaultListDescription: '<p>I can do all the things!!!</p>',
-  defaultListImage: 'http://uploads.kodilla.com/bootcamp/fer/11.react/space.png',
+  defaultListImage: 'https://images.pexels.com/photos/313782/pexels-photo-313782.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   defaultColumnIcon: 'list-alt',
 };
 

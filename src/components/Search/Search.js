@@ -22,7 +22,7 @@ class Search extends React.Component {
   }
 
   state = {
-    value: this.props.searchString,
+    value: this.props.searchString ?? '',
   }
 
   handleChange(event){
@@ -44,8 +44,11 @@ class Search extends React.Component {
 
   render() {
     const {text, countVisible, countAll} = this.props;
-    const {value} = this.state;
+    let {value} = this.state;
     const {icon} = settings.search;
+    if (window.location.href.includes('/search/')) {
+      value = window.location.href.substring(window.location.href.lastIndexOf('/') + 1);
+    }
     return (
       <Container>
         <div className={styles.component}>
